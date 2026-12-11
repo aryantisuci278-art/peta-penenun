@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Peta OpenStreetMap</title>
+
+    <meta charset="utf-8">
+
+    <link rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+
+    <style>
+        #map {
+            height: 500px;
+            width: 100%;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Peta OpenStreetMap</h2>
+
+    <div id="map"></div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <script>
+        var map = L.map('map').setView([-3.5403, 118.9707], 13);
+
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; OpenStreetMap'
+}).addTo(map);
+// Marker lokasi Kabupaten Majene
+L.marker([-3.5403, 118.9707])
+    .addTo(map)
+    .bindPopup('Kabupaten Majene');
+
+L.marker([-3.5365, 118.9665])
+    .addTo(map)
+    .bindPopup('Banggae');
+
+L.marker([-3.5380, 118.9700])
+    .addTo(map)
+    .bindPopup('Pangaliali');
+L.marker([-3.5400, 118.9700])
+    .addTo(map)
+    .bindPopup(`
+        <b>Informasi UMKM</b><br>
+        Nama: UMKM Tenun Mandar<br>
+        Jenis Usaha: Kerajinan Tenun<br>
+        Lokasi: Kabupaten Majene<br>
+        Produk: Lipa Sa'be
+    `);
+    // DATA PENENUN TENUN MANDAR
+var dataPenenun = [
+    {
+        nama: "suci aryanti",
+        alamat: "rumah abu abu",
+        lat: -3.5400,
+        lng: 118.9700,
+        produk: "Lipa Sa'be",
+        kontak: "081527210407"
+    },
+    {
+        nama: "ria pradana",
+        alamat: "rumah kuning",
+        lat: -3.5365,
+        lng: 118.9665,
+        produk: "Sarung Tenun Mandar",
+        kontak: "085393966509"
+    },
+    {
+        nama: "ibu utami",
+        alamat: "rumah putih",
+        lat: -3.5380,
+        lng: 118.9700,
+        produk: "Tenun Mandar",
+        kontak: "085398687332"
+    }
+];
+
+// MENAMPILKAN TITIK PENENUN PADA PETA
+dataPenenun.forEach(function(p) {
+    L.marker([p.lat, p.lng])
+        .addTo(map)
+        .bindPopup(`
+            <b>DATA PENENUN TENUN MANDAR</b><br>
+            Nama: ${p.nama}<br>
+            Alamat: ${p.alamat}<br>
+            Produk: ${p.produk}<br>
+            Kontak: ${p.kontak}
+        `);
+});
+
+    </script>
+
+</body>
+</html>
